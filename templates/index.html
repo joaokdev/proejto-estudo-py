@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Um cantinho tranquilo para acompanhar suas leituras, feito com Python.">
+  <title>Estante — seu espaço de leitura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <a class="brand" href="#inicio"><span class="brand-mark"><i data-lucide="book-open"></i></span><span>estante<span class="brand-dot">.</span></span></a>
+      <div class="side-label">SEU ESPAÇO</div>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <a class="nav-link active" href="#inicio"><i data-lucide="layout-dashboard"></i><span>Visão geral</span></a>
+        <a class="nav-link" href="#estante"><i data-lucide="library"></i><span>Minha estante</span><span id="nav-count" class="nav-count">0</span></a>
+      </nav>
+      <div class="side-label reading-label">ACOMPANHAMENTO</div>
+      <nav class="side-nav" aria-label="Filtros de leitura">
+        <button class="nav-link filter-link" data-filter="Lendo"><i data-lucide="book-marked"></i><span>Lendo agora</span></button>
+        <button class="nav-link filter-link" data-filter="Quero ler"><i data-lucide="bookmark"></i><span>Quero ler</span></button>
+        <button class="nav-link filter-link" data-filter="Concluído"><i data-lucide="circle-check"></i><span>Concluídos</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="quote-card"><i data-lucide="sparkles"></i><p>"Um livro é um sonho que você segura nas mãos."</p><span>— Neil Gaiman</span></div>
+        <div class="profile"><div class="avatar">J</div><div><strong>Meu cantinho</strong><small>Leitor em construção</small></div><i data-lucide="ellipsis"></i></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="inicio">
+      <header class="topbar"><div class="breadcrumb">Meu espaço <span>/</span> <strong>Visão geral</strong></div><div class="top-actions"><span class="today-pill"><i data-lucide="calendar-days"></i><span id="today"></span></span><button class="icon-button mobile-menu" aria-label="Abrir menu"><i data-lucide="menu"></i></button><button class="avatar mini-avatar" aria-label="Perfil">J</button></div></header>
+
+      <section class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span>SEU RITMO, SUA HISTÓRIA</div><h1>Um capítulo de cada vez<span class="title-period">.</span></h1><p class="welcome-subtitle">Todo grande caminho começa por uma página. Que bom ter você por aqui.</p></div><button class="primary-button" id="open-search"><i data-lucide="plus"></i> Encontrar um livro</button></section>
+
+      <section class="stats-grid" aria-label="Resumo da leitura">
+        <article class="stat-card glass"><div class="stat-top"><span>Na sua estante</span><span class="stat-icon sage"><i data-lucide="library"></i></span></div><div class="stat-value" id="stat-total">—</div><div class="stat-foot"><span class="foot-dot sage-dot"></span> livros guardados</div></article>
+        <article class="stat-card glass"><div class="stat-top"><span>Em andamento</span><span class="stat-icon peach"><i data-lucide="book-open-check"></i></span></div><div class="stat-value" id="stat-reading">—</div><div class="stat-foot"><span class="foot-dot peach-dot"></span> histórias abertas</div></article>
+        <article class="stat-card glass"><div class="stat-top"><span>Finalizados</span><span class="stat-icon lavender"><i data-lucide="check"></i></span></div><div class="stat-value" id="stat-done">—</div><div class="stat-foot"><span class="foot-dot lavender-dot"></span> jornadas completas</div></article>
+        <article class="stat-card goal-card"><div class="goal-orb"><i data-lucide="target"></i></div><div class="goal-copy"><span class="goal-kicker">UM BOM COMEÇO</span><strong>Sem pressa.<br>Sem cobrança.</strong><small>Seu próximo capítulo espera por você.</small></div><span class="goal-sparkle">✳</span></article>
+      </section>
+
+      <section class="section-block" id="estante"><div class="section-heading"><div><span class="section-kicker">CURADORIA PESSOAL</span><h2>Sua estante<span class="title-period">.</span></h2></div><button class="text-button" id="see-all">Ver todos <i data-lucide="arrow-up-right"></i></button></div>
+        <div class="toolbar"><div class="filter-pills"><button class="pill active" data-filter="Todos">Todos <span id="all-count">0</span></button><button class="pill" data-filter="Lendo">Lendo</button><button class="pill" data-filter="Quero ler">Quero ler</button><button class="pill" data-filter="Concluído">Concluídos</button></div><label class="local-search"><i data-lucide="search"></i><input type="search" id="local-search" placeholder="Buscar na estante…" aria-label="Buscar na estante"></label></div>
+        <div id="book-grid" class="book-grid"></div><div id="empty-state" class="empty-state hidden"><div class="empty-icon"><i data-lucide="book-heart"></i></div><strong>A estante está esperando por você</strong><span>Busque um livro e comece sua coleção.</span><button class="text-button" id="empty-search">Encontrar meu primeiro livro <i data-lucide="arrow-up-right"></i></button></div>
+      </section>
+      <footer class="footer"><span>Feito com calma <span class="heart">♥</span> e Python.</span><span>Um espaço seu, página por página.</span></footer>
+    </main>
+  </div>
+
+  <dialog id="search-dialog" class="search-dialog"><div class="dialog-head"><div><span class="section-kicker">CATÁLOGO ABERTO</span><h2>Qual história te chama?</h2></div><button class="icon-button" id="close-search" aria-label="Fechar"><i data-lucide="x"></i></button></div><label class="dialog-search"><i data-lucide="search"></i><input id="catalog-query" placeholder="Título, autor ou assunto…" autocomplete="off"><kbd>↵</kbd></label><div id="search-results" class="search-results"><div class="search-hint"><i data-lucide="sparkles"></i><span>Pesquise no catálogo da Open Library e guarde uma nova leitura.</span></div></div><div class="dialog-foot"><span>Dados de livros fornecidos pela Open Library</span><span>ESC para fechar</span></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
