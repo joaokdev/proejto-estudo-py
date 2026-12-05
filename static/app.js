@@ -13,9 +13,8 @@ function escapeHtml(value = '') {
   return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 }
 function coverMarkup(book) {
-  return book.cover_url
-    ? `<img src="${escapeHtml(book.cover_url)}" alt="Capa de ${escapeHtml(book.title)}" loading="lazy" onerror="this.parentElement.classList.add('cover-fallback');this.remove()">`
-    : '';
+  const cover = book.cover_url ? `<img src="${escapeHtml(book.cover_url)}" alt="Capa de ${escapeHtml(book.title)}" loading="lazy" onerror="this.parentElement.classList.add('cover-fallback');this.remove()">` : '';
+  return `${cover}<div class="cover-art cover-tone-${book.id % 4}"><span class="cover-art-mark">est.</span><strong>${escapeHtml(book.title)}</strong><small>${escapeHtml(book.author)}</small><i>ESTANTE ABERTA · ${String(book.id).padStart(2, '0')}</i></div>`;
 }
 function render() {
   const query = $('#local-search').value.trim().toLocaleLowerCase('pt-BR');

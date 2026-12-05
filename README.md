@@ -16,13 +16,17 @@ Um diário de leitura simples e acolhedor, feito para praticar Python e desenvol
 
 O banco é criado automaticamente na pasta `instance/` na primeira execução. A estante começa com quatro exemplos para que o painel não apareça vazio; você pode removê-los e adicionar os seus.
 
+## Direção visual
+
+A interface usa uma paleta de papel, verde-biblioteca e terracota. Os títulos de seção usam Newsreader; os nomes dos livros recebem Cormorant Garamond, uma serifada de exibição inspirada na tradição Garamond, aplicada em corpo maior e peso semibold para manter a leitura nítida nos cartões. Manrope fica responsável pela navegação e pelos dados. O contraste, o espaço entre grupos e a adaptação para telas menores ajudam a deixar as ações e o progresso fáceis de localizar.
+
 ## Tecnologias
 
 - **Python 3.10 ou superior** e **Flask** no servidor.
 - **SQLite** para persistência local, sem precisar instalar um servidor de banco de dados.
 - **HTML, CSS e JavaScript** sem framework no front-end.
 - **Open Library Search API** para consultar livros e capas.
-- **Lucide** para ícones e fontes DM Sans / Playfair Display para a identidade visual.
+- **Lucide** para ícones e fontes Cormorant Garamond, Newsreader e Manrope para uma hierarquia tipográfica editorial.
 
 ## Como executar
 
@@ -63,6 +67,7 @@ Estante-Aberta/
 ├── templates/
 │   └── index.html         # estrutura da interface
 └── static/
+    ├── favicon.svg        # símbolo da estante no navegador
     ├── app.js             # interações e comunicação com o servidor
     └── style.css          # layout, cores e adaptação para telas menores
 ```
